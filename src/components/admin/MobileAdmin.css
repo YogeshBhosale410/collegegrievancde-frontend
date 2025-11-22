@@ -1,0 +1,1107 @@
+/* Mobile Admin Dashboard Specific Styles */
+
+/* Mobile-first approach - base styles for mobile */
+.mobile-dashboard-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.mobile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  background: linear-gradient(135deg, #4e73df 0%, #2e59d9 100%);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.mobile-menu-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.mobile-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Enhanced statistics cards with CSS Grid */
+.mobile-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.mobile-stat-card {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.mobile-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.mobile-stat-card.active {
+  border: 2px solid #4e73df;
+  box-shadow: 0 4px 12px rgba(78, 115, 223, 0.25);
+}
+
+.mobile-stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.mobile-stat-label {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+/* Enhanced mobile sidebar with off-canvas approach */
+.mobile-sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.mobile-sidebar-overlay.show {
+  display: block;
+}
+
+.mobile-sidebar-content {
+  width: 80%;
+  height: 100%;
+  background-color: #f8f9fa;
+  padding: 0;
+  overflow-y: auto;
+  position: relative;
+  animation: slideIn 0.3s ease;
+  box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.mobile-sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #4e73df 0%, #2e59d9 100%);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.mobile-sidebar-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.8rem;
+  cursor: pointer;
+  padding: 8px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.mobile-sidebar-close:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.mobile-sidebar-nav {
+  padding: 0;
+  margin: 0;
+}
+
+.mobile-sidebar-nav .nav-item {
+  border-bottom: 1px solid #eaeaea;
+}
+
+.mobile-sidebar-nav .nav-link {
+  display: block;
+  padding: 18px 25px;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.1rem;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mobile-sidebar-nav .nav-link:hover,
+.mobile-sidebar-nav .nav-link:focus {
+  background-color: #4e73df;
+  color: white;
+}
+
+.mobile-sidebar-nav .nav-link.active {
+  background-color: #2e59d9;
+  color: white;
+  font-weight: 600;
+}
+
+/* Improved sidebar for larger mobile screens */
+@media (min-width: 480px) {
+  .mobile-sidebar-content {
+    width: 70%;
+  }
+}
+
+/* Enhanced sidebar for tablet */
+@media (min-width: 768px) {
+  .mobile-sidebar-content {
+    width: 300px;
+  }
+  
+  .mobile-sidebar-nav .nav-link {
+    padding: 20px 30px;
+    font-size: 1.2rem;
+  }
+}
+
+/* Mobile dashboard content */
+.mobile-dashboard-content {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.mobile-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.mobile-stat-card {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.mobile-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.mobile-stat-card.active {
+  border: 2px solid #4e73df;
+  box-shadow: 0 4px 12px rgba(78, 115, 223, 0.25);
+}
+
+.mobile-stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.mobile-stat-label {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+/* Enhanced mobile filters with collapsible design */
+.mobile-filters {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.mobile-filters-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.mobile-filters-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #4e73df;
+}
+
+.mobile-filters-toggle {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #666;
+  transition: transform 0.3s ease;
+}
+
+.mobile-filters-toggle.rotated {
+  transform: rotate(180deg);
+}
+
+.mobile-filters-content {
+  padding: 15px;
+  transition: all 0.3s ease;
+}
+
+.mobile-filters-content.collapsed {
+  display: none;
+}
+
+.mobile-filter-row {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.mobile-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mobile-filter-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #4e73df;
+}
+
+.mobile-grievance-list {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.mobile-grievance-item {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.mobile-grievance-item:last-child {
+  border-bottom: none;
+}
+
+.mobile-grievance-item:hover {
+  background-color: #f8f9ff;
+}
+
+.mobile-grievance-swipe-wrapper {
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.mobile-grievance-swipe-content {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.mobile-grievance-swipe-actions {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  background: #4e73df;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+}
+
+.mobile-grievance-swipe-actions.show {
+  transform: translateX(0);
+}
+
+.mobile-swipe-action-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  padding: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin: 0 5px;
+}
+
+.mobile-grievance-title {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.mobile-grievance-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+
+.mobile-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mobile-priority-badge {
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.mobile-status-badge {
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Action overflow menu for mobile */
+.mobile-action-overflow {
+  position: relative;
+  display: inline-block;
+}
+
+.mobile-action-overflow-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 5px;
+  color: #666;
+}
+
+.mobile-action-overflow-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 1000;
+  min-width: 150px;
+  display: none;
+}
+
+.mobile-action-overflow-menu.show {
+  display: block;
+}
+
+.mobile-action-overflow-menu::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  right: 15px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid white;
+}
+
+.mobile-action-overflow-item {
+  padding: 12px 15px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.mobile-action-overflow-item:last-child {
+  border-bottom: none;
+}
+
+.mobile-action-overflow-item:hover {
+  background-color: #f8f9ff;
+}
+
+.mobile-grievance-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.mobile-action-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Touch-friendly action buttons */
+.mobile-touch-btn {
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 10px 15px;
+  font-size: 1rem;
+}
+
+.mobile-touch-btn:active {
+  transform: scale(0.95);
+}
+
+/* Enhanced touch targets for all buttons */
+.dashboard-btn, .mobile-action-btn, .mobile-admin-action-btn {
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+}
+
+/* Enhanced mobile detail modal with bottom sheet approach */
+.mobile-detail-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 1100;
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.mobile-detail-modal.show {
+  display: block;
+}
+
+.mobile-detail-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  max-height: 90vh;
+  background: white;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  padding: 20px;
+  overflow-y: auto;
+  animation: slideUp 0.3s ease;
+  box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.mobile-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #eee;
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 10;
+}
+
+.mobile-detail-close {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #999;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.mobile-detail-close:hover {
+  background-color: #f0f0f0;
+}
+
+.mobile-detail-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0;
+  color: #4e73df;
+}
+
+.mobile-detail-section {
+  margin-bottom: 25px;
+}
+
+.mobile-detail-section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #4e73df;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #eee;
+}
+
+.mobile-detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mobile-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mobile-info-label {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #666;
+}
+
+.mobile-info-value {
+  font-size: 1.1rem;
+  color: #333;
+  line-height: 1.5;
+}
+
+.mobile-admin-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 2px solid #eee;
+}
+
+.mobile-admin-action-btn {
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 50px;
+  transition: all 0.2s ease;
+  min-width: 44px;
+}
+
+.mobile-admin-action-btn:active {
+  transform: scale(0.98);
+}
+
+/* Improved priority and status badges */
+.mobile-priority-badge, .mobile-status-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-block;
+  min-width: 80px;
+  text-align: center;
+}
+
+/* Touch-friendly elements */
+.touch-friendly {
+  min-height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tablet styles (768px and above) */
+@media (min-width: 768px) {
+  .mobile-dashboard-container {
+    flex-direction: row;
+  }
+  
+  .mobile-header {
+    display: none;
+  }
+  
+  .mobile-sidebar-overlay {
+    display: none !important;
+  }
+  
+  .mobile-dashboard-content {
+    padding: 20px;
+  }
+  
+  .mobile-stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+  }
+  
+  .mobile-stat-card {
+    padding: 20px;
+  }
+  
+  .mobile-stat-value {
+    font-size: 1.8rem;
+  }
+  
+  .mobile-stat-label {
+    font-size: 0.9rem;
+  }
+  
+  /* Grievance list improvements for tablet */
+  .mobile-grievance-item {
+    padding: 20px;
+  }
+  
+  .mobile-grievance-title {
+    font-size: 1.1rem;
+  }
+  
+  .mobile-grievance-meta {
+    font-size: 0.9rem;
+  }
+  
+  .mobile-action-btn {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+  
+  /* Enhanced detail modal for tablet */
+  .mobile-detail-content {
+    width: 80%;
+    left: 10%;
+    border-radius: 20px;
+    max-height: 85vh;
+  }
+  
+  .mobile-detail-title {
+    font-size: 1.6rem;
+  }
+  
+  .mobile-info-label {
+    font-size: 1.1rem;
+  }
+  
+  .mobile-info-value {
+    font-size: 1.2rem;
+  }
+  
+  .mobile-admin-action-btn {
+    padding: 16px;
+    font-size: 1.2rem;
+  }
+  
+  /* Filters always expanded on tablet/desktop */
+  .mobile-filters-header {
+    cursor: default;
+  }
+  
+  .mobile-filters-toggle {
+    display: none;
+  }
+  
+  .mobile-filters-content {
+    display: block !important;
+  }
+  
+  .mobile-filter-row {
+    flex-direction: row;
+    align-items: end;
+    gap: 15px;
+  }
+  
+  .mobile-filter-group {
+    flex: 1;
+  }
+}
+
+  /* Desktop styles (1024px and above) */
+  @media (min-width: 1024px) {
+    .mobile-dashboard-content {
+      padding: 25px;
+    }
+    
+    .mobile-stats-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    
+    .mobile-stat-card {
+      padding: 25px;
+    }
+    
+    .mobile-stat-value {
+      font-size: 2rem;
+    }
+    
+    .mobile-stat-label {
+      font-size: 1rem;
+    }
+    
+    /* Enhanced detail modal for desktop */
+    .mobile-detail-content {
+      width: 60%;
+      left: 20%;
+      max-height: 80vh;
+    }
+    
+    .mobile-detail-title {
+      font-size: 1.8rem;
+    }
+    
+    .mobile-info-label {
+      font-size: 1.2rem;
+    }
+    
+    .mobile-info-value {
+      font-size: 1.3rem;
+    }
+  }
+
+/* Improve existing dashboard styles for mobile */
+@media (max-width: 768px) {
+  /* Adjust dashboard container for mobile */
+  .dashboard-container {
+    padding: 0;
+  }
+  
+  /* Adjust dashboard content for mobile */
+  .dashboard-content {
+    padding: 10px;
+  }
+  
+  /* Adjust dashboard cards for mobile */
+  .dashboard-card {
+    padding: 15px;
+    margin-bottom: 15px;
+  }
+  
+  /* Adjust card header for mobile */
+  .dashboard-card-header h1 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+  }
+  
+  /* Adjust statistics cards for mobile */
+  .row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  
+  .col-md-3, .col-md-4, .col-6 {
+    width: 100%;
+    margin-bottom: 0;
+  }
+  
+  /* Adjust stat cards for mobile */
+  .card {
+    margin-bottom: 0;
+  }
+  
+  .card-body {
+    padding: 15px;
+  }
+  
+  .card-title {
+    font-size: 1.5rem !important;
+  }
+  
+  /* Adjust filters for mobile */
+  .d-flex {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+  
+  .form-control, .form-select {
+    min-width: auto !important;
+    margin-bottom: 10px;
+    font-size: 1rem; /* Larger font size for better readability */
+    padding: 12px 15px; /* More padding for touch targets */
+    border-radius: 8px; /* Softer corners */
+    border: 2px solid #ddd; /* Clearer border */
+    transition: border-color 0.3s ease;
+  }
+  
+  .form-control:focus, .form-select:focus {
+    border-color: #4e73df; /* Focus indicator */
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.25);
+  }
+  
+  .ms-2 {
+    margin-left: 0 !important;
+    margin-top: 10px;
+  }
+  
+  /* Adjust buttons for mobile */
+  .dashboard-btn {
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    width: 100%;
+    margin-bottom: 5px;
+  }
+  
+  /* Adjust table for mobile */
+  .dashboard-table {
+    font-size: 0.8rem;
+    overflow-x: auto;
+  }
+  
+  .dashboard-table-header th,
+  .dashboard-table-row td {
+    padding: 10px 8px;
+  }
+  
+  /* Hide less important columns on mobile */
+  .d-none.d-md-table-cell {
+    display: none !important;
+  }
+  
+  /* Adjust badge sizes for mobile */
+  .badge {
+    font-size: 0.7rem;
+    padding: 4px 8px;
+  }
+  
+  /* Adjust grievance details modal for mobile */
+  .row {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .col-md-6 {
+    padding: 0 0 15px 0;
+    width: 100%;
+  }
+  
+  /* Adjust admin actions for mobile */
+  .d-flex.gap-2 {
+    flex-direction: column;
+    gap: 10px !important;
+  }
+  
+  .d-flex.gap-2 .dashboard-btn {
+    width: 100%;
+    margin-bottom: 0;
+  }
+  
+  /* Adjust conversation history for mobile */
+  .d-flex.gap-1 {
+    flex-wrap: wrap !important;
+  }
+  
+  .d-flex.gap-1 .dashboard-btn {
+    flex: 1 1 45%;
+    margin-bottom: 5px;
+    min-width: 120px;
+  }
+}
+
+/* Extra small devices (phones, less than 480px) */
+@media (max-width: 480px) {
+  .dashboard-content {
+    padding: 8px;
+  }
+  
+  .dashboard-card {
+    padding: 12px;
+  }
+  
+  .dashboard-card-header h1 {
+    font-size: 1.3rem;
+  }
+  
+  .card-body {
+    padding: 12px;
+  }
+  
+  .card-title {
+    font-size: 1.3rem !important;
+  }
+  
+  .dashboard-table {
+    font-size: 0.7rem;
+  }
+  
+  .dashboard-table-header th,
+  .dashboard-table-row td {
+    padding: 8px 5px;
+  }
+  
+  .badge {
+    font-size: 0.6rem;
+    padding: 3px 6px;
+  }
+  
+  /* Further adjust buttons for very small screens */
+  .dashboard-btn {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+  
+  /* Form elements for very small screens */
+  .form-control, .form-select {
+    font-size: 1rem;
+    padding: 10px 12px;
+  }
+  
+  /* Stack action buttons vertically on very small screens */
+  .d-flex.gap-1 .dashboard-btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+  .dashboard-content {
+    padding: 20px;
+  }
+  
+  .dashboard-card {
+    padding: 25px;
+  }
+  
+  .row {
+    display: flex;
+    flex-direction: row;
+  }
+  
+  .col-md-3 {
+    width: 25%;
+  }
+  
+  .col-md-4 {
+    width: 33.333%;
+  }
+  
+  .col-6 {
+    width: 50%;
+  }
+  
+  .d-flex {
+    flex-direction: row;
+  }
+  
+  .form-control, .form-select {
+    min-width: 150px !important;
+    margin-bottom: 0;
+  }
+  
+  .ms-2 {
+    margin-left: 0.5rem !important;
+    margin-top: 0;
+  }
+  
+  .dashboard-btn {
+    width: auto;
+    margin-bottom: 0;
+  }
+  
+  .d-none.d-md-table-cell {
+    display: table-cell !important;
+  }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+  .dashboard-content {
+    padding: 25px;
+  }
+  
+  .dashboard-card {
+    padding: 30px;
+  }
+  
+  .col-md-3 {
+    width: 25%;
+  }
+  
+  .col-md-4 {
+    width: 33.333%;
+  }
+}
+
+/* Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+  .dashboard-content {
+    padding: 30px;
+  }
+  
+  .dashboard-card {
+    padding: 35px;
+  }
+}

@@ -1,0 +1,185 @@
+/* Sidebar Container */
+.sidebar {
+  height: 100vh; /* Full viewport height */
+  width: 250px; /* Slightly wider for readability */
+  background-color: #ffffff; /* Solid white background */
+  border-right: 1px solid #e1e1e1; /* Subtle border for separation */
+  padding: 1.5rem 1.25rem; /* Adds breathing room around links */
+  overflow-y: auto; /* Adds scroll if content exceeds height */
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.05);
+  z-index: 1020; /* Ensure it's above other content */
+}
+
+.desktop-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 100vh;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  z-index: 1020;
+}
+
+.desktop-sidebar.open {
+  transform: translateX(0);
+}
+
+.desktop-sidebar.open .sidebar {
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-toggle.desktop {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, #4e73df 0%, #2e59d9 100%);
+  color: white;
+  z-index: 1100;
+}
+
+/* Navigation Links */
+.sidebar .nav-link {
+  color: #000; /* Black text */
+  font-weight: 500; /* Slightly bold */
+  transition: color 0.3s, background-color 0.3s; /* Smooth hover effect */
+  text-decoration: none; /* Removes underline */
+  padding: 0.5rem 0.75rem; /* Adds space around text */
+  border-radius: 4px; /* Rounded edges for hover effect */
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  white-space: normal; /* Allow text wrapping so long labels don't overflow */
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Active and Hover State */
+.sidebar .nav-link:hover,
+.sidebar .nav-link:focus {
+  background-color: #007bff; /* Blue background */
+  color: #fff; /* White text */
+}
+
+/* Spacing between links */
+.sidebar .nav-item {
+  margin-bottom: 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .sidebar-mobile .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+    padding: 1.25rem;
+    box-shadow: none;
+  }
+
+  .sidebar-mobile .sidebar .nav-link {
+    font-size: 1.05rem;
+    padding: 0.75rem 0.5rem;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    top: auto;
+    left: auto;
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+    padding: 0.5rem;
+  }
+  
+  .sidebar .nav-link {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.5rem;
+  }
+  
+  .sidebar .nav-item {
+    margin-bottom: 0.3rem;
+  }
+}
+
+/* Mobile hamburger menu */
+@media (max-width: 768px) {
+  .sidebar-mobile {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1050;
+    display: none;
+  }
+  
+  .sidebar-mobile.show {
+    display: block;
+  }
+  
+  .sidebar-content {
+    width: 260px;
+    height: 100%;
+    background-color: #f8f9fa;
+    padding: 1rem;
+    overflow-y: auto;
+    position: relative;
+  }
+  
+  .sidebar-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+  .sidebar .nav-link {
+    font-size: 1rem;
+    padding: 0.5rem 0.75rem;
+  }
+  
+  .sidebar .nav-item {
+    margin-bottom: 0.5rem;
+  }
+  
+  .sidebar-mobile {
+    display: none !important;
+  }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+  .sidebar {
+    width: 220px;
+  }
+}
+
+.dashboard-content.sidebar-open {
+  /* Keep layout stable by reserving space for the fixed sidebar, then center inner content */
+  padding-left: 240px;
+  transition: padding-left 0.3s ease;
+  display: flex;
+  justify-content: center; /* center the page content horizontally */
+  align-items: flex-start;
+}
+
+/* Ensure centering behavior applies only on medium+ screens where desktop sidebar is used */
+@media (max-width: 767px) {
+  .dashboard-content.sidebar-open {
+    padding-left: 0; /* mobile overlay sidebar shouldn't shift content */
+    display: block;
+  }
+}
