@@ -13,7 +13,7 @@ const Login = () => {
     try {
       console.log("Attempting to login with:", { username: adminUsername, password: adminPassword });
       
-      const response = await fetch("http://localhost:5000/api/admin/login", {
+      const response = await fetch("https://collegegrievance-backend.vercel.app/api/admin/login", {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",

@@ -15,7 +15,7 @@ const StaffLogin = () => {
     setErrorMessage(""); // Clear previous errors
   
     try {
-      const response = await fetch("http://localhost:5000/api/staff/login", {
+      const response = await fetch("https://collegegrievance-backend.vercel.app/api/staff/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
